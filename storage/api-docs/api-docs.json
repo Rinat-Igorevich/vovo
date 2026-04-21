@@ -1,0 +1,200 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Product API",
+        "description": "API для поиска и фильтрации товаров",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/products": {
+            "get": {
+                "tags": [
+                    "Products"
+                ],
+                "description": "Получить список товаров с фильтрами",
+                "operationId": "products.index",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "price_from",
+                        "in": "query",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "price_to",
+                        "in": "query",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "category_id",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "in_stock",
+                        "in": "query",
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "rating_from",
+                        "in": "query",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "price_asc",
+                                "price_desc",
+                                "rating_desc",
+                                "newest"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "enum": [
+                                15,
+                                50,
+                                100
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Успешный список товаров",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/ProductResponse"
+                                            }
+                                        },
+                                        "links": {
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Ошибка валидации"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "ProductSearchRequestModel": {
+                "properties": {
+                    "q": {
+                        "nullable": true
+                    },
+                    "price_from": {
+                        "nullable": true
+                    },
+                    "price_to": {
+                        "nullable": true
+                    },
+                    "category_id": {
+                        "nullable": true
+                    },
+                    "in_stock": {
+                        "type": "mixed",
+                        "nullable": true
+                    },
+                    "rating_from": {
+                        "nullable": true
+                    },
+                    "sort": {
+                        "nullable": true
+                    },
+                    "per_page": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "ProductResponse": {
+                "description": "Схема данных товара",
+                "properties": {
+                    "id": {
+                        "description": "ID товара",
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "name": {
+                        "description": "Название товара",
+                        "type": "string",
+                        "example": "iPhone 15 Pro"
+                    },
+                    "price": {
+                        "description": "Цена",
+                        "type": "number",
+                        "format": "float",
+                        "example": 999.99
+                    },
+                    "category_id": {
+                        "description": "ID категории",
+                        "type": "integer",
+                        "example": 5
+                    },
+                    "in_stock": {
+                        "description": "Наличие на складе",
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "rating": {
+                        "description": "Рейтинг (0-5)",
+                        "type": "number",
+                        "format": "float",
+                        "example": 4.8
+                    },
+                    "created_at": {
+                        "description": "Дата создания",
+                        "type": "string",
+                        "example": "2026-04-21 17:00:00"
+                    }
+                },
+                "type": "object"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Products",
+            "description": "Products"
+        }
+    ]
+}
